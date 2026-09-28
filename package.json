@@ -1,0 +1,51 @@
+{
+	"name": "immortal-claude-code",
+	"version": "0.1.0",
+	"description": "Keep Claude Code CLI sessions alive across client disconnects — a detached supervisor owns the CLI's stdio, so an agent keeps working when your SSH drops or your editor window closes, and the next client reattaches to the same live process.",
+	"type": "module",
+	"license": "MIT",
+	"author": "drshpackz",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/drshpackz/immortal-claude-code.git"
+	},
+	"keywords": [
+		"claude",
+		"claude-code",
+		"agent",
+		"ssh",
+		"reconnect",
+		"daemon",
+		"session",
+		"stream-json",
+		"anthropic"
+	],
+	"bin": {
+		"immortal-claude": "dist/cli/immortal.js"
+	},
+	"exports": {
+		".": "./dist/home/index.js",
+		"./client": "./dist/client/homeClient.js"
+	},
+	"files": [
+		"dist",
+		"README.md",
+		"LICENSE"
+	],
+	"engines": {
+		"node": ">=18"
+	},
+	"scripts": {
+		"build": "rm -rf dist && tsc",
+		"prepublishOnly": "npm run build",
+		"daemon": "npm run build && node dist/cli/immortal.js daemon",
+		"demo": "npm run build && node dist/cli/immortal.js demo",
+		"test": "rm -rf dist && tsc -p tsconfig.test.json && mocha --ui tdd \"dist/**/*.test.js\""
+	},
+	"devDependencies": {
+		"@types/mocha": "^10.0.6",
+		"@types/node": "^20.11.0",
+		"mocha": "^10.3.0",
+		"typescript": "^5.4.0"
+	}
+}
